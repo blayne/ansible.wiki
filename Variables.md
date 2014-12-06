@@ -4,7 +4,10 @@ Variables can come from several sources
 * Command line
 * Discovered variables (facts)
 
-Example 1 - Playbook variables
+### Example 1
+
+Playbook variables
+
 ```
 ---
 - name: webserver configuration play
@@ -31,7 +34,9 @@ Example 1 - Playbook variables
       service: name=httpd state=restarted
 ```
 
-Example 2 - Command line variables
+### Example 2
+
+Command line variables  
 `ansible-playbook basic-playbook-1.yml -e "uservar=vagrant"`
 
 Accessing the `uservar` variable that was set

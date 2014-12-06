@@ -4,6 +4,21 @@ Playbooks are written in YAML.
 
 Playbooks(Plays(Tasks(Modules)))
 
+#### Playbook Directory Structure
+
+```
+webserver/
+|- files
+|  |- epel.repo.j2
+|  |- RPM-GPG-KEY-EPEL-6
+|- handlers
+|  |- main.yml
+|- tasks
+|  |- main.yml
+|- templates
+|  |- httpd.conf.j2
+```
+
 * Each component executes in order, top-to-bottom.
 * Handlers can be triggered by tasks and will run once at the end of a playbook.
 

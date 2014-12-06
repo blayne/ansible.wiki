@@ -12,3 +12,11 @@ tasks:
 - name: ensure apache is running
   service: name=httpd state=started
 ```
+
+Example - Copy a file by evaluating a template to produce it
+```
+- name: Copy ansible inventory file to client
+  template: src=templates/motd               # Jinja2 templates directory
+            dest=/etc/motd
+            owner=root group=root mode=0644
+```

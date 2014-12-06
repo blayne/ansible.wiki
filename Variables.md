@@ -56,3 +56,51 @@ Accessing the `uservar` variable that was set
   - name: start httpd
     service: name=httpd state=running
 ```
+
+### Iterating
+
+Use `with_items`.
+```
+---
+- hosts: webservers
+  vars:
+    vhosts:
+    - myhost.com
+    - myhost2.com
+    - myhost3.com
+
+  tasks:
+  - name: create a virtual host file for {{ item }}
+    template: src={{ item }}.j2 dest=/etc/httpd/conf.d/{{ item }}
+    with_items: vhosts
+
+  - name: do something against {{ inventory_hostname }}
+    command: echo "I'm on {{ inventory_hostname }}"
+```
+
+### Discovered Variables
+
+To discover variables on 'host1' from the command line  
+`ansible -m setup <hostname>`
+
+Output
+```
+"ansible_os_family": "RedHat",
+"ansible_distribution": "CentOS",
+"ansible_hostname": "webserver1",
+"ansible_default_ipv4": {
+    "address": "172.16.183.141",
+    "alias": "eth0",
+    ...
+}
+```
+
+### Variables File
+
+```
+mode: http
+listenport:8888
+daemonname: myapplb
+balance: roundrobin
+iface: '{{ ansible_default_ipv4.interface }}'
+```

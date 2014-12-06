@@ -37,6 +37,7 @@ Example
 ```
 
 `pre_tasks` and `delegate_to`
+
 Example
 ```
 - hosts: tag_Demo_webservers

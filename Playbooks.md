@@ -1,5 +1,10 @@
 Playbooks are written in YAML.
 
+Playbooks(Plays(Tasks(Modules)))
+
+* Each component executes in order, top-to-bottom.
+* Handlers can be triggered by tasks and will run once at the end of a playbook.
+
 Example 1
 
 ```

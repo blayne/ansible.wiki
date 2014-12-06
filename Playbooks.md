@@ -23,3 +23,30 @@ Example 1
   - name: start httpd             # use the service module to set the state
     service: name=httpd state=running
 ```
+
+Example 2
+```
+---
+- name: webserver configuration play
+  hosts: webservers
+
+  vars:
+    http_port: 80
+    max_clients: 200
+
+  tasks:
+  - name: ensure that apache is installed
+    yum: name=httpd state=present
+
+  - name: write the apache config file
+    template: src=httpd.j2 dest=/etc/httpd.conf
+    notify:
+    - restart apache
+
+  - name: ensure apache is running
+    service: name=httpd state=started
+
+  handlers:
+    - name: restart apache
+      service: name=httpd state=restarted
+```

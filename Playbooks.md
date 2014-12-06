@@ -1,3 +1,5 @@
+![Playbooks/Plays/Tasks](https://raw.githubusercontent.com/blayne/ansible/master/images/Playbook_Play_Task.png)
+
 Playbooks are written in YAML.
 
 Playbooks(Plays(Tasks(Modules)))

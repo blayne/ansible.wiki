@@ -89,3 +89,12 @@ Example
     delegate_to: "{{ item }}"
     with_items: groups.tab_Demo_monitoring
 ```
+
+### Lookups
+
+Example - Lookup of a public SSH key to be used in a playbook
+```
+- name: set up authorized keys for demo boxes
+  authorized_key: user=vagrant key="{{ lookup('file', 'id_rsa.pub') }}"
+                  manage_dir=yes state=present
+```

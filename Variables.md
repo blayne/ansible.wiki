@@ -78,6 +78,8 @@ Use `with_items`.
     command: echo "I'm on {{ inventory_hostname }}"
 ```
 
+Also available: `with_together`, `with_subelements`, `with_sequence`, `with_random_choice`, `with_first_found`, `with_lines`, `with_flattened`
+
 ### Discovered Variables
 
 To discover variables on 'host1' from the command line  

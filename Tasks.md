@@ -21,3 +21,70 @@ Example - Install a set of packages in one transaction
     - git
     - mysql-client
 ```
+
+Advanced keywords: `failed_when`, `changed_when`, `until`, `ignore_errors`
+
+### Rolling Updates/Orchestration
+
+`serial`
+
+Example
+```
+- hosts: tag_Demo_webservers
+  remote_user: "{{ uservar }}"
+  sudo: true
+  serial: 1
+```
+
+`pre_tasks` and `delegate_to`
+Example
+```
+- hosts: tag_Demo_webservers
+  remote_user: "{{ uservar }}"
+  sudo: true
+  serial: 1
+
+  pre_tasks:
+  - name: disable nagios alerts for this host webserver service
+    nagios: action=disable_alerts host={{ ansible_hostname }} services=webserver
+
+  - name: disable the server in haproxy
+    shell: echo "disable server myapplb/{{ ansible_hostname }}" | socat stdio /var/lib
+    delegate_to: "{{ item }}"
+    with_items: groups.tag_Demo_lbservers
+```
+
+`post_tasks`
+
+Example
+```
+- hosts: tag_Demo_webservers
+  remote_user: "{{ uservar }}"
+  sudo: true
+  serial: 1
+
+  pre_tasks:
+  - name: disable nagios alerts for this host webserver service
+    nagios: action=disable_alerts host={{ ansible_hostname }} services=webserver
+
+  - name: disable the server in haproxy
+    shell: echo "disable server myapplb/{{ ansible_hostname }}" | socat stdio /var/lib
+    delegate_to: "{{ item }}"
+    with_items: groups.tag_Demo_lbservers
+
+  roles:
+  - common
+  - base-apache
+  - web
+
+  post_tasks:
+  - name: Enable the server in haproxy
+    shell: echo "enable server myapplb/{{ ansible_hostname }}" | socat stdio /var/lib
+    delegate_to: "{{ item }}"
+    with_items: groups.tag_Demo_lbservers
+
+  - name: re-enable alerts
+    nagios: action=enable_alerts host={{ ansible_hostname }} services=webserver
+    delegate_to: "{{ item }}"
+    with_items: groups.tab_Demo_monitoring
+```

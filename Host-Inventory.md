@@ -1,3 +1,5 @@
+Default host inventory location: ```/etc/ansible/hosts```.  The inventory file can also be specified with the environment variable ```ANSIBLE_HOSTS``` and on the ansible command line with the ```-i``` option.
+
 ### Basic Structure
 ```
 [group-1]

@@ -3,4 +3,5 @@
 **Facts**: state attributes of a system  
 **Modules**:  
 **Packages**:  
-**Inventory File**:
+**Inventory File**:  
+**Command Center/Ansible Workstation**: the machine where Ansible is installed
